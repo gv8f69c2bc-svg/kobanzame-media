@@ -65,7 +65,8 @@ const CG = {
   async init(){
     try{
       if(window.CrazyGames && window.CrazyGames.SDK){
-        await window.CrazyGames.SDK.init();
+        // init never resolves outside CrazyGames, so don't let it block the game
+        await Promise.race([window.CrazyGames.SDK.init(), new Promise(r=>setTimeout(r,3000))]);
         this.sdk = window.CrazyGames.SDK; this.env = this.sdk.environment || "none"; this.ready = true;
       }
     }catch(e){ this.sdk=null; }
