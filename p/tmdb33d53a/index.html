@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Menya Koban (sample) — How to order</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans SC","Noto Sans KR",sans-serif;background:#f6f1ea;color:#222}
+header{background:#1d1d1d;color:#fff;padding:14px 16px 10px}header h1{margin:0;font-size:18px}header p{margin:2px 0 0;font-size:12px;opacity:.7}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:#1d1d1d;position:sticky;top:0;z-index:5}
+.tabs button{flex:1;border:0;border-radius:20px;padding:9px 0;font-size:15px;background:#444;color:#fff;font-weight:600}
+.tabs button.on{background:#c8102e}
+main{padding:12px;max-width:520px;margin:auto}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:16px;margin:0 0 10px}
+.step{display:flex;gap:10px;margin-bottom:10px}.num{flex:none;width:28px;height:28px;border-radius:50%;background:#c8102e;color:#fff;display:grid;place-items:center;font-weight:700}
+.step b{display:block}.step span{font-size:13px;color:#555}
+.machine{background:#d9dde2;border:3px solid #9aa3ad;border-radius:10px;padding:8px}
+.grid{display:grid;gap:5px}
+.btn{border:0;border-radius:5px;padding:6px 3px 5px;min-height:62px;color:#fff;font-size:10.5px;line-height:1.2;text-align:center;position:relative;cursor:pointer}
+.btn .ja{font-weight:700;font-size:11px;opacity:.85}.btn .tr{font-weight:700;font-size:11.5px;margin-top:2px}.btn .pr{font-size:10px;opacity:.9;margin-top:2px}
+.btn.sel{outline:3px solid #111;outline-offset:1px}
+.badge{position:absolute;top:-6px;right:-3px;background:#111;color:#ffd84d;font-size:9px;padding:1px 4px;border-radius:6px}
+.slot{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:#444}
+#detail{margin-top:10px;border-left:5px solid #c8102e;padding:8px 10px;background:#fff7f0;border-radius:6px;min-height:58px}
+#detail h3{margin:0;font-size:16px}#detail .ja{font-size:12px;color:#777}#detail p{margin:4px 0 0;font-size:14px}
+.tag{display:inline-block;font-size:11px;padding:2px 6px;border-radius:8px;margin-top:6px;background:#eee}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.opt{background:#f6f1ea;border-radius:8px;padding:8px}.opt b{font-size:17px}.opt small{display:block;color:#666}
+ul{padding-left:18px;margin:0}li{margin-bottom:6px;font-size:14px}
+footer{text-align:center;font-size:11px;color:#999;padding:10px 0 24px}
+</style></head><body>
+<header><h1>Menya Koban (sample)</h1><p>麺処 こばん（見本）</p></header>
+<div class="tabs"><button data-l="en">English</button><button data-l="zh">中文</button><button data-l="ko">한국어</button></div>
+<main>
+ <div class="card"><h2 id="t-title"></h2><div id="steps"></div></div>
+ <div class="card"><h2 id="t-machine"></h2>
+  <div class="machine"><div class="grid" id="grid" style="grid-template-columns:repeat(5,1fr)"></div>
+   <div class="slot"><span>¥ ⟵</span><span id="t-change"></span></div></div>
+  <div id="detail"></div></div>
+ <div class="card"><h2 id="t-opt"></h2><p id="t-optnote" style="font-size:13px;margin:0 0 8px;color:#555"></p><div class="opts" id="opts"></div></div>
+ <div class="card"><h2 id="t-pay"></h2><p id="pay" style="margin:0;font-size:14px"></p></div>
+ <div class="card"><h2 id="t-rules"></h2><ul id="rules"></ul><p id="t-note" style="font-size:12px;color:#777;margin:8px 0 0"></p></div>
+</main>
+<footer>Made with Kobanzame Japan</footer>
+<script>
+const D={"shop": {"id": "demo", "name_ja": "麺処 こばん（見本）", "name_en": "Menya Koban (sample)", "cols": 5, "payment": {"en": "Cash only: ¥1,000 bills and coins. No ¥5,000 / ¥10,000 bills.", "zh": "仅限现金：可用1000日元纸币和硬币，不可用5000/10000日元纸币。", "ko": "현금만 가능: 1,000엔 지폐와 동전. 5,000엔·10,000엔 지폐 불가."}, "rules": [{"en": "One bowl per person, please. Sharing one bowl is not allowed.", "zh": "每人请点一碗，不可多人共享一碗。", "ko": "1인 1그릇 주문 부탁드립니다. 나눠 먹기는 불가합니다."}, {"en": "Please line up outside along the wall. Wait until all members of your group have arrived.", "zh": "请沿墙在店外排队，同行人到齐后再排队。", "ko": "가게 밖 벽을 따라 줄을 서 주세요. 일행이 모두 도착한 후 줄을 서 주세요."}, {"en": "Average stay is about 20 minutes. Thank you for understanding!", "zh": "平均用餐时间约20分钟，感谢理解！", "ko": "평균 식사 시간은 약 20분입니다. 양해 부탁드립니다!"}], "options_title": {"ja": "麺のかたさ・味の濃さ", "en": "Noodle firmness and soup strength (free)", "zh": "面的硬度・汤的浓淡（免费）", "ko": "면 익힘・국물 농도 (무료)"}, "options_note": {"en": "Staff will ask when you hand in your ticket. Just say one word:", "zh": "交餐券时店员会询问，说一个词即可：", "ko": "식권을 건넬 때 직원이 물어봅니다. 한 단어만 말하면 됩니다:"}, "options": [{"ja": "かため", "romaji": "katame", "en": "firm noodles", "zh": "硬一点", "ko": "꼬들하게"}, {"ja": "ふつう", "romaji": "futsuu", "en": "regular", "zh": "普通", "ko": "보통"}, {"ja": "やわらかめ", "romaji": "yawarakame", "en": "soft noodles", "zh": "软一点", "ko": "부드럽게"}, {"ja": "こいめ", "romaji": "koime", "en": "stronger soup", "zh": "浓一点", "ko": "진하게"}, {"ja": "うすめ", "romaji": "usume", "en": "lighter soup", "zh": "淡一点", "ko": "연하게"}], "buttons": [{"ja": "醤油らーめん", "price": 900, "kind": "main", "badge": "No.1", "en": "Shoyu Ramen", "en_d": "Soy sauce soup with chicken broth. Pork chashu, bamboo shoots, green onion.", "zh": "酱油拉面", "zh_d": "鸡汤酱油口味，配叉烧、笋干、葱。", "ko": "쇼유 라멘", "ko_d": "닭 육수 간장 라멘. 차슈, 죽순, 파.", "pork": true}, {"ja": "味玉醤油", "price": 1050, "kind": "main", "en": "Shoyu Ramen + Egg", "en_d": "Shoyu Ramen with a soft-boiled marinated egg.", "zh": "溏心蛋酱油拉面", "zh_d": "酱油拉面加溏心蛋。", "ko": "아지타마 쇼유 라멘", "ko_d": "쇼유 라멘 + 반숙 간장계란.", "pork": true}, {"ja": "特製醤油", "price": 1350, "kind": "main", "en": "Special Shoyu Ramen", "en_d": "Everything on top: 3 chashu, egg, nori seaweed.", "zh": "特制酱油拉面", "zh_d": "全配料：3片叉烧、溏心蛋、海苔。", "ko": "특제 쇼유 라멘", "ko_d": "토핑 전부: 차슈 3장, 계란, 김.", "pork": true}, {"ja": "塩らーめん", "price": 900, "kind": "main", "en": "Shio Ramen", "en_d": "Clear salt-based soup. Lighter taste.", "zh": "盐味拉面", "zh_d": "清澈的盐味汤底，口味清淡。", "ko": "시오 라멘", "ko_d": "맑은 소금 베이스. 담백한 맛.", "pork": true}, {"ja": "つけ麺", "price": 1000, "kind": "main", "en": "Tsukemen (Dipping Noodles)", "en_d": "Cold thick noodles; dip them in a hot, rich soup.", "zh": "蘸面", "zh_d": "冷的粗面，蘸着热的浓汤吃。", "ko": "츠케멘", "ko_d": "차가운 굵은 면을 뜨거운 진한 국물에 찍어 먹어요.", "pork": true}, {"ja": "野菜らーめん", "price": 1000, "kind": "main", "badge": "No meat", "en": "Vegetable Ramen", "en_d": "Vegetable soup, no meat on top. Broth contains fish (bonito).", "zh": "蔬菜拉面", "zh_d": "蔬菜汤底，无肉配料。汤中含鱼（鲣鱼）。", "ko": "야채 라멘", "ko_d": "야채 국물, 고기 토핑 없음. 국물에 생선(가다랑어) 포함.", "pork": false}, {"ja": "大盛", "price": 150, "kind": "topping", "en": "Large Noodles", "en_d": "1.5x noodles. Buy together with a ramen ticket.", "zh": "大份面", "zh_d": "面量1.5倍，请与拉面券一起购买。", "ko": "곱빼기", "ko_d": "면 1.5배. 라멘 식권과 함께 구매하세요.", "pork": false}, {"ja": "味玉", "price": 150, "kind": "topping", "en": "+ Egg", "en_d": "Soft-boiled marinated egg (topping).", "zh": "+溏心蛋", "zh_d": "加一个溏心蛋。", "ko": "+계란", "ko_d": "반숙 간장계란 추가.", "pork": false}, {"ja": "チャーシュー", "price": 300, "kind": "topping", "en": "+ Chashu Pork", "en_d": "2 extra slices of roast pork.", "zh": "+叉烧", "zh_d": "加2片叉烧肉。", "ko": "+차슈", "ko_d": "차슈 2장 추가.", "pork": true}, {"ja": "のり", "price": 100, "kind": "topping", "en": "+ Nori", "en_d": "3 sheets of seaweed.", "zh": "+海苔", "zh_d": "加3片海苔。", "ko": "+김", "ko_d": "김 3장 추가.", "pork": false}, {"ja": "替玉", "price": 150, "kind": "topping", "en": "Kaedama (Refill Noodles)", "en_d": "Extra noodles for your remaining soup. Buy it later if you are still hungry.", "zh": "加面", "zh_d": "往剩下的汤里加面。吃不够可以之后再买。", "ko": "카에다마 (면 추가)", "ko_d": "남은 국물에 면 추가. 부족하면 나중에 구매해도 돼요.", "pork": false}, {"ja": "ライス", "price": 150, "kind": "side", "en": "Rice", "en_d": "A small bowl of white rice.", "zh": "米饭", "zh_d": "一小碗白米饭。", "ko": "공기밥", "ko_d": "흰쌀밥 작은 그릇.", "pork": false}, {"ja": "餃子", "price": 400, "kind": "side", "en": "Gyoza (5 pcs)", "en_d": "Pan-fried pork dumplings.", "zh": "煎饺（5个）", "zh_d": "猪肉煎饺。", "ko": "교자 (5개)", "ko_d": "돼지고기 군만두.", "pork": true}, {"ja": "瓶ビール", "price": 600, "kind": "drink", "en": "Bottled Beer", "en_d": "Medium bottle. 20+ only (Japanese law).", "zh": "瓶装啤酒", "zh_d": "中瓶。仅限20岁以上（日本法律）。", "ko": "병맥주", "ko_d": "중병. 20세 이상만 (일본 법률).", "pork": false}, {"ja": "ウーロン茶", "price": 200, "kind": "drink", "en": "Oolong Tea", "en_d": "Cold, unsweetened. Water is free.", "zh": "乌龙茶", "zh_d": "冰的，无糖。水免费。", "ko": "우롱차", "ko_d": "차갑고 무가당. 물은 무료.", "pork": false}]}, "ui": {"en": {"title": "How to order here", "s1": "Buy a ticket at the machine", "s1d": "Insert money first, then press a button. Tap a button below to see what it is.", "s2": "Hand the ticket to staff", "s2d": "Give it to staff when you sit down.", "s3": "Enjoy!", "s3d": "Leave the bowl on the counter when you finish.", "machine": "The ticket machine", "tap": "Tap a button", "pay": "Payment", "rules": "House rules", "pork": "Contains pork", "nopork": "No pork in toppings", "change": "Change comes out at the bottom.", "note": "Ask staff if you have allergies."}, "zh": {"title": "点餐方法", "s1": "在售票机购买餐券", "s1d": "先投钱，再按按钮。点击下方按钮查看内容。", "s2": "把餐券交给店员", "s2d": "入座时交给店员。", "s3": "请慢用！", "s3d": "吃完后把碗放在柜台上。", "machine": "售票机", "tap": "点击按钮", "pay": "付款", "rules": "店内规则", "pork": "含猪肉", "nopork": "配料不含猪肉", "change": "找零从下方出口取出。", "note": "如有过敏请告知店员。"}, "ko": {"title": "주문 방법", "s1": "식권 발매기에서 식권 구매", "s1d": "먼저 돈을 넣고 버튼을 누르세요. 아래 버튼을 누르면 설명이 나와요.", "s2": "식권을 직원에게 전달", "s2d": "자리에 앉을 때 직원에게 주세요.", "s3": "맛있게 드세요!", "s3d": "다 드신 후 그릇은 카운터 위에 올려 주세요.", "machine": "식권 발매기", "tap": "버튼을 누르세요", "pay": "결제", "rules": "가게 규칙", "pork": "돼지고기 포함", "nopork": "토핑에 돼지고기 없음", "change": "거스름돈은 아래에서 나와요.", "note": "알레르기가 있으면 직원에게 말씀해 주세요."}}, "colors": {"main": "#c8102e", "topping": "#e8a317", "side": "#2a7d4f", "drink": "#1f5fa8"}};let L=(navigator.language||'en').startsWith('zh')?'zh':(navigator.language||'').startsWith('ko')?'ko':'en';let sel=0;
+const $=id=>document.getElementById(id);
+function render(){const u=D.ui[L],s=D.shop;
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ $('t-title').textContent=u.title;$('t-machine').textContent=u.machine+' — '+u.tap;$('t-change').textContent=u.change;
+ $('steps').innerHTML=[[u.s1,u.s1d],[u.s2,u.s2d],[u.s3,u.s3d]].map((x,i)=>`<div class="step"><div class="num">${i+1}</div><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('');
+ $('grid').innerHTML=s.buttons.map((b,i)=>`<button class="btn${i===sel?' sel':''}" style="background:${D.colors[b.kind]}" onclick="pick(${i})">${b.badge?`<span class="badge">${b.badge}</span>`:''}<div class="ja">${b.ja}</div><div class="tr">${b[L]}</div><div class="pr">¥${b.price.toLocaleString()}</div></button>`).join('');
+ const b=s.buttons[sel];
+ $('detail').innerHTML=`<h3>${b[L]} <span style="font-weight:400">¥${b.price.toLocaleString()}</span></h3><div class="ja">${b.ja}</div><p>${b[L+'_d']}</p><span class="tag">${b.pork?'🐖 '+u.pork:'✓ '+u.nopork}</span>`;
+ $('t-opt').textContent=s.options_title[L];$('t-optnote').textContent=s.options_note[L];
+ $('opts').innerHTML=s.options.map(o=>`<div class="opt"><b>${o.ja}</b><small>${o.romaji} — ${o[L]}</small></div>`).join('');
+ $('t-pay').textContent=u.pay;$('pay').textContent=s.payment[L];$('t-rules').textContent=u.rules;
+ $('rules').innerHTML=s.rules.map(r=>`<li>${r[L]}</li>`).join('');$('t-note').textContent=u.note;
+ document.documentElement.lang=L;}
+function pick(i){sel=i;render();}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{L=b.dataset.l;render();});render();
+</script></body></html>
