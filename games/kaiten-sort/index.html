@@ -361,15 +361,18 @@ window.addEventListener("keydown",e=>{
 window.__kaiten={get lanes(){return lanes},solved:()=>solved(lanes),load,search:(l)=>search(l||lanes,30000),get geo(){return geo},get level(){return level}};
 
 // ---------- boot ----------
+// show the game right away; the SDK (and cloud save) is picked up as soon as it is ready
+muted=!!store.get("muted",false); applyMute();
+load(store.get("level",1)||1);
+requestAnimationFrame(draw);
 (async()=>{
   await CG.init();
-  CG.loadingStart();
-  muted=!!store.get("muted",false); applyMute();
+  if(!CG.on) return;
+  CG.loadingStart(); CG.loadingStop();
+  muted=!!store.get("muted",muted); applyMute();
   CG.onSettings(()=>applyMute());
-  level=store.get("level",1)||1;
-  CG.loadingStop();
-  load(level);
-  requestAnimationFrame(draw);
+  const saved=store.get("level",1)||1;
+  if(saved!==level && moves===0 && !won) load(saved); else if(!won) CG.gameplayStart();
 })();
 })();
 </script>
